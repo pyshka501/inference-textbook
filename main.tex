@@ -1,0 +1,570 @@
+\documentclass{book}
+
+\title{\LARGE\textbf{\v{E}ffektivnyj Inferens LLM}}
+\newcommand{\booksubtitle}{\textit{Ot kvantizacii do peredovykh yader}}
+\newcommand{\booklicense}{Creative Commons Zero 1.0 Universal}
+
+\author{K.~Pchelintsev}
+\newcommand{\authorsubtitle}{Moskva, Rossiya}
+
+\makeatletter
+\newcommand{\booktitle}{\@title}
+\newcommand{\bookauthor}{\@author}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T2A,T1]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{fix-cm}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{makeidx}
+\makeindex
+
+\usepackage[bindingoffset=0.625in,
+  left=.5in, right=.5in,
+  top=.8125in, bottom=.9375in,
+  paperwidth=6.375in, paperheight=9.25in]{geometry}
+
+\renewcommand{\contentsname}{\OG{}лавление}
+
+% ============================================================
+%  Convenience macros
+% ============================================================
+\newcommand{\chapterintro}[1]{\noindent\textit{#1}\vspace{1em}}
+
+% ============================================================
+\begin{document}
+\frontmatter
+
+% ---- Half-title ----
+\newgeometry{top=1.75in,bottom=.5in}
+\begin{titlepage}
+\begin{flushleft}
+\textbf{\fontfamily{qcs}\fontsize{42}{50}\selectfont
+  \EFEKTI{}VNY{}J\\INFERENS\\LLM\\}
+\par\noindent\rule{\textwidth}{4pt}\\
+\begin{tikzpicture}
+  \shade[bottom color=lightgray,top color=white]
+    (0,0) rectangle (\textwidth, 1.5)
+    node[midway]{\textbf{\large \booksubtitle}};
+\end{tikzpicture}
+\begin{flushright}\Large Pervoe izdanie\end{flushright}
+\vspace{\fill}
+\end{flushleft}
+\end{titlepage}
+\restoregeometry
+
+\thispagestyle{empty}
+
+% ---- Full title ----
+\newgeometry{top=1.75in,bottom=.5in}
+\begin{titlepage}
+\begin{flushleft}
+\textbf{\fontfamily{qcs}\fontsize{42}{50}\selectfont
+  \EFEKTI{}VNY{}J\\INFERENS\\LLM\\}
+\par\noindent\rule{\textwidth}{4pt}\\
+\begin{tikzpicture}
+  \shade[bottom color=lightgray,top color=white]
+    (0,0) rectangle (\textwidth, 1.5)
+    node[midway]{\textbf{\large \booksubtitle}};
+\end{tikzpicture}
+\begin{flushright}\Large Pervoe izdanie\end{flushright}
+\vspace{\fill}
+\textbf{\large \bookauthor}\\[3.5pt]
+\textbf{\large \textit{\authorsubtitle}}
+\vspace{\fill}
+\end{flushleft}
+\end{titlepage}
+\restoregeometry
+
+\thispagestyle{empty}
+\begin{flushleft}
+\vspace*{\fill}
+Kniga sverstana s pomoshch'yu \LaTeX{}.\\
+\vspace{\fill}
+Copyright \textcopyright{} \the\year{} \bookauthor\\
+License: \booklicense
+\end{flushleft}
+\addtocounter{page}{2}
+
+% ---- Predislovie ----
+\chapter*{Predislovie}
+\chapterintro{Eta kniga vyrosla iz ubezhdenia, chto sovremennyj inferens bol'shikh
+yazykovykh modelej zasluzhivaet tsel'nogo, nepreryvnogo izlozheniya -- ot
+teorii chislovykh formatov i arkhitektury GPU do sozdaniya sobstvennykh
+yadernykh optimizacij na CUDA/Triton i razvyortyvaniya production-serverov.
+My pisali ee, imeya v vidu tri auditorii: issledovatelej ML, zhelajushchikh
+ponyat' sistemnyj sloj; inzhenerov, razvertyvaushchikh LLM v production;
+a takzhe vsekh, kto khochet pisat' sobstvennye yadra i primenyat' peredovye
+researsch-idei na praktike.
+
+Predpolagaetsya, chto chitatel' znaet, chto takoe transformer i umeyet
+Programmirovat' na Python. Vse ostal'noe -- arkhitektura GPU, matematika
+kvantizirovannykh chisel, ustrojstvo CUDA-rajtajs -- stroit'sya s nulya v
+rikladenii.
+
+Soprovoditel'nyj kod dostopen na GitHub:
+\url{https://github.com/pyshka501/inference-textbook}}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\mainmatter
+
+% ============================================================
+%  CHAST' 0 -- OSNOVY: ZHELEZO, ARIFMETIKA, PROFILIROVANIYE
+% ============================================================
+\part{Fundament: zhelezo, arifmetika i profilirovaniye}
+
+\chapter{Vvedeniye v inferens LLM}
+\chapterintro{Chto takoe inferens i chem on otlichaetsya ot obucheniya.
+Prefill i decode kak dve raznye fazy s raznoj arifmeticheskoj intensivnost'yu.
+Klyuchevye metriki: TTFT, ITL, throughput, goodput, cost-per-million-tokens.
+Karta knigi: kak chitat' i chto nado znat'.}
+
+\section{Inferens vs obuchenie}
+\section{Prefill i decode}
+\section{Metriki kachestva inferensa}
+\section{Karta knigi}
+\section{Uprazhneniya}
+
+\chapter{GPU kak vychislitel'naya mashina}
+\chapterintro{Ierarkhiya pamyati: HBM, L2-kesh, razdelyaemaya pamyat',
+registry. SM, warpy, okkyupansi. Tensor Cores na Ampere/Hopper/Blackwell.
+NVLink, PCIe, InfiniBand. CUDA graphs i asinkhronnost'.}
+
+\section{Ierarkiya pamyati}
+\section{SM i warpy}
+\section{Tensor Cores}
+\section{Setevye soedineniya}
+\section{CUDA graphs}
+\section{Uprazhneniya}
+
+\chapter{Chislovye formaty i arifmetika}
+\chapterintro{FP32, TF32, FP16, BF16, FP8~(E4M3/E5M2), FP4, MXFP.
+Chislennaya ustojchivost' softmax i RMSNorm. Online-softmax.
+Stochastic rounding kak instrument bor'by s vybrosami.}
+
+\section{Obzor formatov}
+\section{Chislennaya ustojchivost'}
+\section{Online softmax}
+\section{Stochastic rounding}
+\section{Uprazhneniya}
+
+\chapter{Profilirovaniye i izmerenie}
+\chapterintro{Nsight Systems, Nsight Compute, PyTorch profiler.
+Roofline-model' kak central'nyj instrument analiza. Kak otlichat'
+memory-bound ot compute-bound yader. Lovushki mikrobenmarkova.
+GenAI-perf, llmperf, lm-eval-harness.}
+
+\section{Roofline-model'}
+\section{Nsight Compute}
+\section{PyTorch profiler}
+\section{Benchmarking: lovushki i luchshie praktiki}
+\section{Uprazhneniya}
+
+% ============================================================
+%  CHAST' I -- KVANTIZACIYA
+% ============================================================
+\part{Kvantizaciya}
+
+\chapter{Osnovy kvantizacii}
+\chapterintro{Affinnaya i simmetrichnaya kvantizaciya. Per-tensor,
+per-channel, per-group, per-token granularnost'. PTQ vs QAT.
+Kalibrovka. Razlozheniye oshibki kvantizacii.}
+
+\section{Affinnaya kvantizaciya}
+\section{Granularnost' shkalov}
+\section{PTQ i kalibrovka}
+\section{QAT}
+\section{Uprazhneniya}
+
+\chapter{Weight-only kvantizaciya}
+\chapterintro{GPTQ: Hessian-aware kompensaciya oshibki. AWQ:
+aktivacionno-osvedomlyonnoye shkalirovaniye. SqueezeLLM, OmniQuant,
+QuIP\#, AQLM: vektornaya kvantizaciya i reshyotki. Yadra Marlin i Machete.}
+
+\section{GPTQ}
+\section{AWQ}
+\section{Vektornaya kvantizaciya (QuIP\#, AQLM)}
+\section{Yadra dlya W4A16}
+\section{Uprazhneniya}
+
+\chapter{Weight+Activation kvantizaciya}
+\chapterintro{SmoothQuant: perenos slozhnosti s aktivacij na vesa.
+LLM.int8(), ZeroQuant, Atom, QServe (W4A8KV4). FP8 inferens:
+per-row/per-tensor scaling. MXFP4/NVFP4 na Blackwell.}
+
+\section{SmoothQuant}
+\section{FP8 inferens}
+\section{W4A8 rezhimy}
+\section{MXFP4 i Blackwell}
+\section{Uprazhneniya}
+
+\chapter{Kvantizaciya KV-kesh}
+\chapterintro{KVQuant, KIVI, QAQ. Asimmetriya K i V.
+Smeshannaya tochnost' po sloyam i golovam. Vliyanie na kachestvo
+pri bol'shikh kontekstakh. Prakticheskie kompromissy.}
+
+\section{Metody kvantizacii KV}
+\section{Asimmetriya K i V}
+\section{Smeshannaya tochnost'}
+\section{Vliyanie na kachestvo}
+\section{Uprazhneniya}
+
+\chapter{Kvantizaciya dlya reasoning i MoE modelej}
+\chapterintro{Chuvstvitel'nost' CoT/reasoning modelej k kvantizacii.
+Kvantizaciya ekspertov MoE, expert-specific scales.
+Obzor peredovykh rabot 2025--2026.}
+
+\section{Reasoning modeli i kvantizaciya}
+\section{MoE: kvantizaciya ekspertov}
+\section{Frontir 2025--2026}
+\section{Uprazhneniya}
+
+% ============================================================
+%  CHAST' II -- INFERENS-SERVERY I SISTEMNYYE TRYUKI
+% ============================================================
+\part{Inferens-servery i sistemnyye tryuki}
+
+\chapter{Arkhitektura inferens-servera}
+\chapterintro{Anatomiya servera: scheduler, model runner, KV-manager,
+sampler. Continuous batching. Chunked prefill. Disaggregaciya
+prefill/decode. Sravneniye vLLM, SGLang, TRT-LLM, TGI, LMDeploy.}
+
+\section{Anatomiya servera}
+\section{Continuous batching}
+\section{Chunked prefill}
+\section{Sravneniye serverov}
+\section{Uprazhneniya}
+
+\chapter{KV-kesh kak central'naya struktura dannykh}
+\chapterintro{Pochemu KV dominiruet v pamyati. PagedAttention i
+blochnoe upravleniye. MQA, GQA, MLA (DeepSeek). Offloading na
+CPU/SSD, FlexGen-podobnyye skhemy.}
+
+\section{Analiz pamyati KV}
+\section{PagedAttention}
+\section{MQA / GQA / MLA}
+\section{KV-offloading}
+\section{Uprazhneniya}
+
+\chapter{Prefix sharing i radix-tree}
+\chapterintro{RadixAttention (SGLang): razbyorka struktury dannykh i
+eviktsii. Automatic prefix caching v vLLM. Primeneniya: multi-turn,
+few-shot, RAG, agentnyye voerflows. Cache-aware routing.}
+
+\section{RadixAttention}
+\section{Hash-based prefix caching}
+\section{Primeneniya v agentakh i RAG}
+\section{Cache-aware routing}
+\section{Uprazhneniya}
+
+\chapter{Speculative decoding}
+\chapterintro{Klassicheskij speculative decoding i dokazatel'stvo
+korreknosti. Medusa, EAGLE-1/2/3. Multi-Token Prediction (MTP,
+DeepSeek-V3). Lookahead decoding. Analiz acceptance rate.}
+
+\section{Klassicheskij spec. decoding}
+\section{Medusa i EAGLE}
+\section{MTP}
+\section{Lookahead decoding}
+\section{Analiz acceptance rate}
+\section{Uprazhneniya}
+
+\chapter{Sampling i constrained decoding}
+\chapterintro{Top-k, top-p, min-p, temperature. Structured outputs:
+xgrammar, outlines, llguidance. JSON/regex/CFG-constrainted decoding.
+Guided decoding dlya tool-use.}
+
+\section{Algoritmy samplingа}
+\section{Structured outputs}
+\section{Constrained decoding: stoimost' i optimizacii}
+\section{Uprazhneniya}
+
+\chapter{Parallelizm na inferense}
+\chapterintro{Tensor parallelism, pipeline parallelism, sequence
+parallelism. Expert parallelism dlya MoE i DeepEP.
+Overlap vychislenij i kommunikacij. Multi-node topologii.}
+
+\section{Tensor i pipeline parallelism}
+\section{Expert parallelism}
+\section{Overlap kommunikacij}
+\section{Multi-node}
+\section{Uprazhneniya}
+
+\chapter{Disaggregirovannyj i geterogennyj inferens}
+\chapterintro{Disaggregaciya prefill/decode: Mooncake, DistServe,
+Splitwise. KV-transfer cherez NVLink i RDMA. Geterogennyye GPU
+puly, spot-instance strategii, SLA-aware planirovanie.}
+
+\section{Disaggregaciya}
+\section{KV-transfer}
+\section{Geterogennyye pool}
+\section{Uprazhneniya}
+
+% ============================================================
+%  CHAST' III -- YADRA
+% ============================================================
+\part{Yadra: kak, na chyom i zachem pisat'}
+
+\chapter{Ierarkhiya instrumentov dlya yader}
+\chapterintro{Spektr: CUDA C++ \textrightarrow{} CUTLASS/CuTe \textrightarrow{}
+Triton \textrightarrow{} TileLang \textrightarrow{} torch.compile.
+Kogda chto vybrat'. Derevo resheniij «kakoj instrument pod kakuyu
+zadachu».}
+
+\section{Obzor instrumentov}
+\section{Derevo reshenij}
+\section{Uprazhneniya}
+
+\chapter{CUDA C++ i model' ispolneniya -- glubokoye pogruzhenie}
+\chapterintro{Warp-level primitivy: shfl, ballot, match.
+Shared memory, bank conflicts, swizzling. cp.async, mbarrier,
+asinkhronnyj konvejer. TMA i WGMMA na Hopper. Blackwell:
+UMMA, CTA pairs. PTX i SASS: kak chitat'.}
+
+\section{Warp-level primitivy}
+\section{Shared memory i bank conflicts}
+\section{Asinkhronnyj konvejer}
+\section{Hopper: TMA i WGMMA}
+\section{Blackwell: UMMA}
+\section{PTX i SASS}
+\section{Uprazhneniya}
+
+\chapter{CUTLASS i CuTe}
+\chapterintro{Filosofiya CUTLASS: GEMM kak kompoziciya tajlov.
+CuTe layouts: nested, hierarchical. Epilogue fusion: bias,
+activation, dequant. Mixed-precision i grouped GEMM dlya MoE.
+Praktikum: sobstvennoye W4A16 GEMM-yadro.}
+
+\section{Arkhitektura CUTLASS}
+\section{CuTe: layout algebra}
+\section{Epilogue fusion}
+\section{Praktikum: W4A16 GEMM}
+\section{Uprazhneniya}
+
+\chapter{Triton detalizirovanno}
+\chapterintro{Model' ispolneniya Triton. tl.load/store s masking.
+Autotuner i giperparametry. Triton IR \textrightarrow{} LLVM \textrightarrow{} PTX.
+Ogranicheniya vs ruchnoj CUDA. Praktikum: fused RMSNorm+RoPE+QKV.}
+
+\section{Model' ispolneniya}
+\section{Load/store i masking}
+\section{Autotuner}
+\section{IR i kompilaciya}
+\section{Ogranicheniya}
+\section{Praktikum: fused RMSNorm+RoPE+QKV}
+\section{Uprazhneniya}
+
+\chapter{TileLang, ThunderKittens i al'ternativnyye DSL}
+\chapterintro{ThunderKittens: tajly kak bazovyj tip.
+TileLang (TVM). Pallas/Mosaic dlya TPU. Mojo, Hidet, Exo.
+Kriterij vybora: proizvoditel'nost' vs produktivnost'.}
+
+\section{ThunderKittens}
+\section{TileLang}
+\section{Pallas i Mosaic}
+\section{Sravnitel'naya tablitsa DSL}
+\section{Uprazhneniya}
+
+\chapter{Yadra dlya attention}
+\chapterintro{FlashAttention-1/2/3: online-softmax, tiling,
+warp-specialization. FlashDecoding dlya dlinnogo decode.
+PagedAttention nad FA. MLA attention (DeepSeek).
+Sparse attention. Praktikum na Triton: FA-2 s maskirovaniem.}
+
+\section{FlashAttention-1/2/3}
+\section{FlashDecoding}
+\section{PagedAttention}
+\section{MLA attention}
+\section{Sparse attention}
+\section{Praktikum: FA-2 na Triton}
+\section{Uprazhneniya}
+
+\chapter{Yadra dlya GEMM i kvantovannogo GEMM}
+\chapterintro{Split-K, stream-K, persistent kernels.
+W4A16 Marlin/Machete. W8A8/FP8 scaled GEMM.
+MXFP4 na Blackwell. Grouped/Batched GEMM dlya MoE.
+Praktikum: W4A16 yadro vs cuBLAS FP16.}
+
+\section{Persistentnyye yadra}
+\section{W4A16 yadra}
+\section{FP8 i MXFP4}
+\section{Grouped GEMM dlya MoE}
+\section{Praktikum}
+\section{Uprazhneniya}
+
+\chapter{Yadra kollektivnykh kommunikacij i overlap}
+\chapterintro{NCCL pod kapotom: ring, tree. All-reduce/all-gather/
+reduce-scatter. DeepEP, MSCCL++, NVSHMEM. Compute/communication
+overlap. One-shot all-reduce. IBGDA i pryamoj RDMA iz yader.}
+
+\section{NCCL}
+\section{Programmiruyemyye kollektivy}
+\section{In-kernel reductions}
+\section{IBGDA i RDMA}
+\section{Uprazhneniya}
+
+\chapter{Yadra dlya posobrabotki i semplirovaniya}
+\chapterintro{Fused RMSNorm+residual+quant. Fused RoPE (YaRN, LongRoPE).
+Fused sampling: top-k/top-p v odnom yadre. Speculative verification
+yader. Guided decoding na urovne yadra.}
+
+\section{Fused normalizacii}
+\section{Fused sampling}
+\section{Speculative verification}
+\section{Guided decoding na urovne yadra}
+\section{Uprazhneniya}
+
+\chapter{Yadra dlya MoE}
+\chapterintro{Permute/unpermute kak uzkoe mesto. Grouped GEMM s
+variable expert sizes. DeepGEMM, FusedMoE. EP-aware yadra
+i all-to-all. EP + TP: kak yadra menyayutsya.}
+
+\section{Scatter/gather}
+\section{DeepGEMM i FusedMoE}
+\section{EP-aware yadra}
+\section{Uprazhneniya}
+
+\chapter{Profilirovaniye i otladka yader}
+\chapterintro{Nsight Compute: roofline, memory workload, scheduler stats.
+compute-sanitizer, cuda-gdb. Triton: TRITON\_INTERPRET.
+Mikrobenchmarki: pravil'nyj warmup. Antipatterny: register spill,
+bank conflicts, plohaya okkyupansi. Metodologiya snizu vverkh.}
+
+\section{Nsight Compute}
+\section{Otladchiki}
+\section{Mikrobenmarking}
+\section{Antipatterny}
+\section{Uprazhneniya}
+
+\chapter{Avtotyuning, avtogeneratsiya i ML-dlya-yader}
+\chapterintro{Autotune v Triton/CUTLASS. AutoTVM, Ansor, Hidet.
+LLM-assisted kernel generation: KernelBench, Kevin.
+Evolutionary search nad yadrami. Praktikum: avtogeneraciya
+GEMM-yadra cherez LLM-agenta.}
+
+\section{Autotune}
+\section{AutoTVM i Ansor}
+\section{LLM-assisted generation}
+\section{Praktikum}
+\section{Uprazhneniya}
+
+\chapter{Kross-platformennost' i ne-NVIDIA}
+\chapterintro{AMD CDNA3/CDNA4: HIP, Composable Kernel, Triton-on-ROCm.
+Intel Gaudi, Groq, Cerebras. Apple Silicon (MLX, Metal).
+CPU-inferens (llama.cpp, GGUF). Portabel'nost' Triton.}
+
+\section{AMD i ROCm}
+\section{Drugie akselerary}
+\section{CPU-inferens}
+\section{Uprazhneniya}
+
+\chapter{Ot yadra k production}
+\chapterintro{Integraciya yader v vLLM/SGLang/TRT-LLM.
+torch.library i custom ops. CUDA graphs i sovmestimost'.
+Versionirovaniye pod raznyye SM. Regressivnyye testy v CI.}
+
+\section{Plugin-mekhanizmy}
+\section{Torch custom ops}
+\section{CUDA graphs}
+\section{CI dlya yader}
+\section{Uprazhneniya}
+
+\chapter{Proyektirovaniye novykh yader: metodologiya}
+\chapterintro{Kak chitat' stat'yu i ponyat', nuzhno li novoe yadro.
+Roofline-ocenka «sverkhu». Dekompoziciya: I/O-plan \textrightarrow{}
+tajling \textrightarrow{} pipeline \textrightarrow{} epilogue. Kejsy:
+FlashAttention, PagedAttention, MLA, DeepGEMM.}
+
+\section{Otsenka celesooobraznosti}
+\section{Dekompoziciya}
+\section{Patterny}
+\section{Kejsy}
+\section{Uprazhneniya}
+
+\chapter{Otkrytyye problemy i issledovatel'skij frontir}
+\chapterintro{Long-context attention za predelami $S=1$M.
+Yadra dlya diffuzionnykh modelej. Sub-4-bit inferens.
+Yadra dlya training-inference co-design (RLVR rollouts).
+Hardware-software co-design.}
+
+\section{Long-context yadra}
+\section{Sub-4-bit}
+\section{Diffuzionnyye modeli}
+\section{Co-design}
+\section{Uprazhneniya}
+
+% ============================================================
+%  PRILOZHENIE
+% ============================================================
+\backmatter
+\appendix
+
+\chapter{Vvedeniye v transformery}
+\chapterintro{Polnoye samodostochnoye vvedeniye v arkhitekturu
+transformera: self-attention, multi-head attention, MLP, RMSNorm,
+RoPE, GQA, MLA. Masshtabnyye zakony. Dekodirovaniye shag za shagom.
+Napravljeno chitatelyam bez gluboykogo opyta s LLM.}
+
+\section{Self-attention}
+\section{Multi-head attention i GQA}
+\section{MLP i aktivacii (SwiGLU, GeGLU)}
+\section{RMSNorm i RoPE}
+\section{MLA (DeepSeek)}
+\section{Masshtabnyye zakony}
+\section{Avtoregressivnoye dekodirovaniye}
+
+\chapter{Neobkhodimaya matematika}
+\chapterintro{Minimumum lineynoy algebry: matrichnoye mnozheniye,
+SVD, blochnyye struktury. Teoriya veroyatnostej: softmax,
+KL-divergenciya. Chislennaya optimizaciya: gradient descent,
+adam. Analiz algoritmov: slozhnost', asimptotika.}
+
+\section{Lineynaya algebra}
+\section{Veroyatnost' i informaciya}
+\section{Chislennaya optimizaciya}
+\section{Analiz algoritmov i slozhnosti}
+
+\chapter{Ierarkhiya pamyati: spravochnye tablicy}
+\chapterintro{Propusknye sposobnosti i zaderzhki dlya kazhdogo urovnya
+pamyati na A100, H100, H200, GB200. Tablicy dlya bystrogo spravochnogo
+obrasheniya v processe analiza yader.}
+
+\section{A100}
+\section{H100 / H200}
+\section{GB200 (Blackwell)}
+\section{AMD MI300X}
+
+\chapter{Spravochnik PTX/SASS}
+\chapterintro{Minimal'nyj nabor instrukcij PTX dlya chteniya
+vyvoda Nsight Compute. Kak interpretirovat' SASS-disassembly.
+Primery: load, store, mma, shfl.}
+
+\section{PTX: osnovnyye instrukcii}
+\section{SASS: kak chitat'}
+\section{Primery}
+
+\chapter{Taksonomiya otkrytykh yader}
+\chapterintro{Annotirovannyj awesome-list s kategorizaciej:
+FlashAttention forks, Marlin/Machete forks, Triton-yadra.
+Kratkiye opisaniya, ssylki na repozitorii i klyuchevyye
+statji.}
+
+\section{Attention yadra}
+\section{GEMM yadra}
+\section{MoE yadra}
+\section{Utility yadra}
+
+\addcontentsline{toc}{chapter}{Predmetnyj ukazatel'}
+\printindex
+
+\end{document}
